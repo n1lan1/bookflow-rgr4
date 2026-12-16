@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-04",
+  "seed": 10,
+  "counts": {
+    "books": 32,
+    "authors": 29,
+    "book_authors": 33,
+    "subjects": 129,
+    "book_subjects": 167,
+    "readers": 40,
+    "loans": 320
+  },
+  "real_tables": [
+    "books",
+    "authors",
+    "book_authors",
+    "subjects",
+    "book_subjects"
+  ],
+  "synthetic_tables": [
+    "readers",
+    "loans"
+  ],
+  "source": "https://gutendex.com/books/?languages=en&sort=popular",
+  "sampling": "Перша сторінка рейтингу завантажень: 32 книги; не випадкова вибірка; не повний каталог"
+}

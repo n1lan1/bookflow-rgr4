@@ -1,0 +1,1437 @@
+{
+  "as_of": "2026-12-04",
+  "generated_on": "2026-12-06",
+  "synthetic": true,
+  "overview": {
+    "books": 32,
+    "readers": 40,
+    "loans": 320,
+    "overdue": 70
+  },
+  "reports": {
+    "popular": {
+      "title": "Які книги видавали найчастіше?",
+      "role": "Керівник бібліотеки",
+      "task": "Оцінити попит на назви книг",
+      "decision": "Обрати назви для пріоритетного перегляду фонду",
+      "columns": [
+        "id",
+        "title",
+        "loans"
+      ],
+      "rows": [
+        {
+          "id": 100,
+          "title": "The Complete Works of William Shakespeare",
+          "loans": 16
+        },
+        {
+          "id": 1184,
+          "title": "The Count of Monte Cristo",
+          "loans": 15
+        },
+        {
+          "id": 37683,
+          "title": "Chambers's Twentieth Century Dictionary (part 1 of 4: A-D)",
+          "loans": 14
+        },
+        {
+          "id": 98,
+          "title": "A Tale of Two Cities",
+          "loans": 13
+        },
+        {
+          "id": 1232,
+          "title": "The Prince",
+          "loans": 13
+        },
+        {
+          "id": 65238,
+          "title": "The Secret of Chimneys",
+          "loans": 13
+        },
+        {
+          "id": 174,
+          "title": "The Picture of Dorian Gray",
+          "loans": 12
+        },
+        {
+          "id": 2680,
+          "title": "Meditations",
+          "loans": 12
+        },
+        {
+          "id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "loans": 12
+        },
+        {
+          "id": 84,
+          "title": "Frankenstein; or, The modern Prometheus",
+          "loans": 11
+        },
+        {
+          "id": 1260,
+          "title": "Jane Eyre: An Autobiography",
+          "loans": 11
+        },
+        {
+          "id": 2160,
+          "title": "The Expedition of Humphry Clinker",
+          "loans": 11
+        },
+        {
+          "id": 37106,
+          "title": "Little Women; Or, Meg, Jo, Beth, and Amy",
+          "loans": 11
+        },
+        {
+          "id": 67979,
+          "title": "The Blue Castle: a novel",
+          "loans": 11
+        },
+        {
+          "id": 345,
+          "title": "Dracula",
+          "loans": 10
+        },
+        {
+          "id": 1342,
+          "title": "Pride and Prejudice",
+          "loans": 10
+        },
+        {
+          "id": 1952,
+          "title": "The Yellow Wallpaper",
+          "loans": 10
+        },
+        {
+          "id": 2554,
+          "title": "Crime and Punishment",
+          "loans": 10
+        },
+        {
+          "id": 16389,
+          "title": "The Enchanted April",
+          "loans": 10
+        },
+        {
+          "id": 49297,
+          "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+          "loans": 10
+        },
+        {
+          "id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "loans": 9
+        },
+        {
+          "id": 2600,
+          "title": "War and Peace",
+          "loans": 9
+        },
+        {
+          "id": 394,
+          "title": "Cranford",
+          "loans": 8
+        },
+        {
+          "id": 1259,
+          "title": "Twenty years after",
+          "loans": 8
+        },
+        {
+          "id": 1661,
+          "title": "The Adventures of Sherlock Holmes",
+          "loans": 8
+        },
+        {
+          "id": 1727,
+          "title": "The Odyssey: Rendered into English prose for the use of those who cannot read the original",
+          "loans": 8
+        },
+        {
+          "id": 43,
+          "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+          "loans": 7
+        },
+        {
+          "id": 145,
+          "title": "Middlemarch",
+          "loans": 7
+        },
+        {
+          "id": 5200,
+          "title": "Metamorphosis",
+          "loans": 6
+        },
+        {
+          "id": 64317,
+          "title": "The Great Gatsby",
+          "loans": 6
+        },
+        {
+          "id": 2641,
+          "title": "A Room with a View",
+          "loans": 5
+        },
+        {
+          "id": 1513,
+          "title": "Romeo and Juliet",
+          "loans": 4
+        }
+      ]
+    },
+    "authors": {
+      "title": "Які автори мають щонайменше п’ять видач?",
+      "role": "Керівник бібліотеки",
+      "task": "Оцінити використання творів авторів",
+      "decision": "Визначити авторів для тематичної добірки",
+      "columns": [
+        "id",
+        "name",
+        "loans",
+        "books"
+      ],
+      "rows": [
+        {
+          "id": 6,
+          "name": "Shakespeare, William",
+          "loans": 30,
+          "books": 3
+        },
+        {
+          "id": 15,
+          "name": "Dumas, Alexandre",
+          "loans": 23,
+          "books": 2
+        },
+        {
+          "id": 16,
+          "name": "Maquet, Auguste",
+          "loans": 23,
+          "books": 2
+        },
+        {
+          "id": 20,
+          "name": "Dickens, Charles",
+          "loans": 13,
+          "books": 1
+        },
+        {
+          "id": 22,
+          "name": "Christie, Agatha",
+          "loans": 13,
+          "books": 1
+        },
+        {
+          "id": 26,
+          "name": "Machiavelli, Niccolò",
+          "loans": 13,
+          "books": 1
+        },
+        {
+          "id": 3,
+          "name": "Melville, Herman",
+          "loans": 12,
+          "books": 1
+        },
+        {
+          "id": 14,
+          "name": "Marcus Aurelius, Emperor of Rome",
+          "loans": 12,
+          "books": 1
+        },
+        {
+          "id": 18,
+          "name": "Wilde, Oscar",
+          "loans": 12,
+          "books": 1
+        },
+        {
+          "id": 2,
+          "name": "Shelley, Mary Wollstonecraft",
+          "loans": 11,
+          "books": 1
+        },
+        {
+          "id": 10,
+          "name": "Montgomery, L. M. (Lucy Maud)",
+          "loans": 11,
+          "books": 1
+        },
+        {
+          "id": 12,
+          "name": "Brontë, Charlotte",
+          "loans": 11,
+          "books": 1
+        },
+        {
+          "id": 19,
+          "name": "Alcott, Louisa May",
+          "loans": 11,
+          "books": 1
+        },
+        {
+          "id": 28,
+          "name": "Smollett, T. (Tobias)",
+          "loans": 11,
+          "books": 1
+        },
+        {
+          "id": 1,
+          "name": "Austen, Jane",
+          "loans": 10,
+          "books": 1
+        },
+        {
+          "id": 7,
+          "name": "Stoker, Bram",
+          "loans": 10,
+          "books": 1
+        },
+        {
+          "id": 11,
+          "name": "Dostoyevsky, Fyodor",
+          "loans": 10,
+          "books": 1
+        },
+        {
+          "id": 24,
+          "name": "Gilman, Charlotte Perkins",
+          "loans": 10,
+          "books": 1
+        },
+        {
+          "id": 29,
+          "name": "Von Arnim, Elizabeth",
+          "loans": 10,
+          "books": 1
+        },
+        {
+          "id": 4,
+          "name": "Carroll, Lewis",
+          "loans": 9,
+          "books": 1
+        },
+        {
+          "id": 23,
+          "name": "Tolstoy, Leo, graf",
+          "loans": 9,
+          "books": 1
+        },
+        {
+          "id": 5,
+          "name": "Doyle, Arthur Conan",
+          "loans": 8,
+          "books": 1
+        },
+        {
+          "id": 25,
+          "name": "Homer",
+          "loans": 8,
+          "books": 1
+        },
+        {
+          "id": 27,
+          "name": "Gaskell, Elizabeth Cleghorn",
+          "loans": 8,
+          "books": 1
+        },
+        {
+          "id": 8,
+          "name": "Stevenson, Robert Louis",
+          "loans": 7,
+          "books": 1
+        },
+        {
+          "id": 9,
+          "name": "Eliot, George",
+          "loans": 7,
+          "books": 1
+        },
+        {
+          "id": 13,
+          "name": "Kafka, Franz",
+          "loans": 6,
+          "books": 1
+        },
+        {
+          "id": 21,
+          "name": "Fitzgerald, F. Scott (Francis Scott)",
+          "loans": 6,
+          "books": 1
+        },
+        {
+          "id": 17,
+          "name": "Forster, E. M. (Edward Morgan)",
+          "loans": 5,
+          "books": 1
+        }
+      ]
+    },
+    "overdue": {
+      "title": "Які неповернені видачі прострочені?",
+      "role": "Бібліотекар",
+      "task": "Перевірити строки користування",
+      "decision": "Скласти перелік звернень до навчальних читачів",
+      "columns": [
+        "id",
+        "display_name",
+        "title",
+        "due_on",
+        "overdue_days"
+      ],
+      "rows": [
+        {
+          "id": 66,
+          "display_name": "Навчальний читач 40",
+          "title": "The Secret of Chimneys",
+          "due_on": "2026-08-28",
+          "overdue_days": 98
+        },
+        {
+          "id": 233,
+          "display_name": "Навчальний читач 35",
+          "title": "Metamorphosis",
+          "due_on": "2026-08-28",
+          "overdue_days": 98
+        },
+        {
+          "id": 25,
+          "display_name": "Навчальний читач 34",
+          "title": "The Adventures of Sherlock Holmes",
+          "due_on": "2026-08-29",
+          "overdue_days": 97
+        },
+        {
+          "id": 52,
+          "display_name": "Навчальний читач 37",
+          "title": "Little Women; Or, Meg, Jo, Beth, and Amy",
+          "due_on": "2026-08-30",
+          "overdue_days": 96
+        },
+        {
+          "id": 268,
+          "display_name": "Навчальний читач 16",
+          "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+          "due_on": "2026-08-31",
+          "overdue_days": 95
+        },
+        {
+          "id": 292,
+          "display_name": "Навчальний читач 38",
+          "title": "Middlemarch",
+          "due_on": "2026-08-31",
+          "overdue_days": 95
+        },
+        {
+          "id": 186,
+          "display_name": "Навчальний читач 13",
+          "title": "The Complete Works of William Shakespeare",
+          "due_on": "2026-09-05",
+          "overdue_days": 90
+        },
+        {
+          "id": 209,
+          "display_name": "Навчальний читач 01",
+          "title": "The Count of Monte Cristo",
+          "due_on": "2026-09-09",
+          "overdue_days": 86
+        },
+        {
+          "id": 154,
+          "display_name": "Навчальний читач 32",
+          "title": "The Odyssey: Rendered into English prose for the use of those who cannot read the original",
+          "due_on": "2026-09-11",
+          "overdue_days": 84
+        },
+        {
+          "id": 76,
+          "display_name": "Навчальний читач 22",
+          "title": "The Great Gatsby",
+          "due_on": "2026-09-12",
+          "overdue_days": 83
+        },
+        {
+          "id": 257,
+          "display_name": "Навчальний читач 26",
+          "title": "Little Women; Or, Meg, Jo, Beth, and Amy",
+          "due_on": "2026-09-12",
+          "overdue_days": 83
+        },
+        {
+          "id": 275,
+          "display_name": "Навчальний читач 04",
+          "title": "The Complete Works of William Shakespeare",
+          "due_on": "2026-09-13",
+          "overdue_days": 82
+        },
+        {
+          "id": 63,
+          "display_name": "Навчальний читач 02",
+          "title": "The Prince",
+          "due_on": "2026-09-14",
+          "overdue_days": 81
+        },
+        {
+          "id": 120,
+          "display_name": "Навчальний читач 35",
+          "title": "The Complete Works of William Shakespeare",
+          "due_on": "2026-09-15",
+          "overdue_days": 80
+        },
+        {
+          "id": 17,
+          "display_name": "Навчальний читач 11",
+          "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+          "due_on": "2026-09-16",
+          "overdue_days": 79
+        },
+        {
+          "id": 8,
+          "display_name": "Навчальний читач 29",
+          "title": "The Adventures of Sherlock Holmes",
+          "due_on": "2026-09-17",
+          "overdue_days": 78
+        },
+        {
+          "id": 4,
+          "display_name": "Навчальний читач 27",
+          "title": "Frankenstein; or, The modern Prometheus",
+          "due_on": "2026-09-20",
+          "overdue_days": 75
+        },
+        {
+          "id": 111,
+          "display_name": "Навчальний читач 04",
+          "title": "Cranford",
+          "due_on": "2026-09-21",
+          "overdue_days": 74
+        },
+        {
+          "id": 121,
+          "display_name": "Навчальний читач 05",
+          "title": "Cranford",
+          "due_on": "2026-09-22",
+          "overdue_days": 73
+        },
+        {
+          "id": 64,
+          "display_name": "Навчальний читач 06",
+          "title": "Meditations",
+          "due_on": "2026-09-23",
+          "overdue_days": 72
+        },
+        {
+          "id": 252,
+          "display_name": "Навчальний читач 37",
+          "title": "The Expedition of Humphry Clinker",
+          "due_on": "2026-09-23",
+          "overdue_days": 72
+        },
+        {
+          "id": 160,
+          "display_name": "Навчальний читач 06",
+          "title": "Jane Eyre: An Autobiography",
+          "due_on": "2026-09-26",
+          "overdue_days": 69
+        },
+        {
+          "id": 238,
+          "display_name": "Навчальний читач 10",
+          "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+          "due_on": "2026-09-26",
+          "overdue_days": 69
+        },
+        {
+          "id": 293,
+          "display_name": "Навчальний читач 21",
+          "title": "The Enchanted April",
+          "due_on": "2026-10-01",
+          "overdue_days": 64
+        },
+        {
+          "id": 187,
+          "display_name": "Навчальний читач 05",
+          "title": "Meditations",
+          "due_on": "2026-10-02",
+          "overdue_days": 63
+        },
+        {
+          "id": 169,
+          "display_name": "Навчальний читач 05",
+          "title": "Cranford",
+          "due_on": "2026-10-04",
+          "overdue_days": 61
+        },
+        {
+          "id": 234,
+          "display_name": "Навчальний читач 40",
+          "title": "The Enchanted April",
+          "due_on": "2026-10-04",
+          "overdue_days": 61
+        },
+        {
+          "id": 113,
+          "display_name": "Навчальний читач 03",
+          "title": "Middlemarch",
+          "due_on": "2026-10-07",
+          "overdue_days": 58
+        },
+        {
+          "id": 309,
+          "display_name": "Навчальний читач 05",
+          "title": "Cranford",
+          "due_on": "2026-10-08",
+          "overdue_days": 57
+        },
+        {
+          "id": 58,
+          "display_name": "Навчальний читач 26",
+          "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+          "due_on": "2026-10-12",
+          "overdue_days": 53
+        },
+        {
+          "id": 213,
+          "display_name": "Навчальний читач 02",
+          "title": "Meditations",
+          "due_on": "2026-10-12",
+          "overdue_days": 53
+        },
+        {
+          "id": 231,
+          "display_name": "Навчальний читач 18",
+          "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+          "due_on": "2026-10-12",
+          "overdue_days": 53
+        },
+        {
+          "id": 140,
+          "display_name": "Навчальний читач 04",
+          "title": "Frankenstein; or, The modern Prometheus",
+          "due_on": "2026-10-13",
+          "overdue_days": 52
+        },
+        {
+          "id": 246,
+          "display_name": "Навчальний читач 25",
+          "title": "The Complete Works of William Shakespeare",
+          "due_on": "2026-10-13",
+          "overdue_days": 52
+        },
+        {
+          "id": 162,
+          "display_name": "Навчальний читач 21",
+          "title": "War and Peace",
+          "due_on": "2026-10-21",
+          "overdue_days": 44
+        },
+        {
+          "id": 131,
+          "display_name": "Навчальний читач 27",
+          "title": "Middlemarch",
+          "due_on": "2026-10-24",
+          "overdue_days": 41
+        },
+        {
+          "id": 2,
+          "display_name": "Навчальний читач 11",
+          "title": "The Yellow Wallpaper",
+          "due_on": "2026-10-26",
+          "overdue_days": 39
+        },
+        {
+          "id": 67,
+          "display_name": "Навчальний читач 23",
+          "title": "Twenty years after",
+          "due_on": "2026-10-28",
+          "overdue_days": 37
+        },
+        {
+          "id": 182,
+          "display_name": "Навчальний читач 28",
+          "title": "Moby Dick; Or, The Whale",
+          "due_on": "2026-10-29",
+          "overdue_days": 36
+        },
+        {
+          "id": 128,
+          "display_name": "Навчальний читач 30",
+          "title": "Dracula",
+          "due_on": "2026-10-31",
+          "overdue_days": 34
+        },
+        {
+          "id": 151,
+          "display_name": "Навчальний читач 11",
+          "title": "Frankenstein; or, The modern Prometheus",
+          "due_on": "2026-10-31",
+          "overdue_days": 34
+        },
+        {
+          "id": 301,
+          "display_name": "Навчальний читач 25",
+          "title": "Pride and Prejudice",
+          "due_on": "2026-10-31",
+          "overdue_days": 34
+        },
+        {
+          "id": 94,
+          "display_name": "Навчальний читач 04",
+          "title": "The Prince",
+          "due_on": "2026-11-01",
+          "overdue_days": 33
+        },
+        {
+          "id": 211,
+          "display_name": "Навчальний читач 24",
+          "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+          "due_on": "2026-11-02",
+          "overdue_days": 32
+        },
+        {
+          "id": 222,
+          "display_name": "Навчальний читач 33",
+          "title": "A Room with a View",
+          "due_on": "2026-11-02",
+          "overdue_days": 32
+        },
+        {
+          "id": 133,
+          "display_name": "Навчальний читач 30",
+          "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+          "due_on": "2026-11-04",
+          "overdue_days": 30
+        },
+        {
+          "id": 71,
+          "display_name": "Навчальний читач 11",
+          "title": "A Tale of Two Cities",
+          "due_on": "2026-11-06",
+          "overdue_days": 28
+        },
+        {
+          "id": 241,
+          "display_name": "Навчальний читач 11",
+          "title": "Pride and Prejudice",
+          "due_on": "2026-11-06",
+          "overdue_days": 28
+        },
+        {
+          "id": 168,
+          "display_name": "Навчальний читач 37",
+          "title": "Meditations",
+          "due_on": "2026-11-07",
+          "overdue_days": 27
+        },
+        {
+          "id": 11,
+          "display_name": "Навчальний читач 21",
+          "title": "The Adventures of Sherlock Holmes",
+          "due_on": "2026-11-08",
+          "overdue_days": 26
+        },
+        {
+          "id": 61,
+          "display_name": "Навчальний читач 21",
+          "title": "The Enchanted April",
+          "due_on": "2026-11-08",
+          "overdue_days": 26
+        },
+        {
+          "id": 116,
+          "display_name": "Навчальний читач 20",
+          "title": "Chambers's Twentieth Century Dictionary (part 1 of 4: A-D)",
+          "due_on": "2026-11-08",
+          "overdue_days": 26
+        },
+        {
+          "id": 237,
+          "display_name": "Навчальний читач 27",
+          "title": "The Expedition of Humphry Clinker",
+          "due_on": "2026-11-10",
+          "overdue_days": 24
+        },
+        {
+          "id": 72,
+          "display_name": "Навчальний читач 04",
+          "title": "Romeo and Juliet",
+          "due_on": "2026-11-15",
+          "overdue_days": 19
+        },
+        {
+          "id": 217,
+          "display_name": "Навчальний читач 31",
+          "title": "A Tale of Two Cities",
+          "due_on": "2026-11-17",
+          "overdue_days": 17
+        },
+        {
+          "id": 236,
+          "display_name": "Навчальний читач 23",
+          "title": "Jane Eyre: An Autobiography",
+          "due_on": "2026-11-17",
+          "overdue_days": 17
+        },
+        {
+          "id": 6,
+          "display_name": "Навчальний читач 30",
+          "title": "The Odyssey: Rendered into English prose for the use of those who cannot read the original",
+          "due_on": "2026-11-18",
+          "overdue_days": 16
+        },
+        {
+          "id": 192,
+          "display_name": "Навчальний читач 01",
+          "title": "The Blue Castle: a novel",
+          "due_on": "2026-11-18",
+          "overdue_days": 16
+        },
+        {
+          "id": 285,
+          "display_name": "Навчальний читач 22",
+          "title": "Frankenstein; or, The modern Prometheus",
+          "due_on": "2026-11-24",
+          "overdue_days": 10
+        },
+        {
+          "id": 119,
+          "display_name": "Навчальний читач 25",
+          "title": "The Blue Castle: a novel",
+          "due_on": "2026-11-27",
+          "overdue_days": 7
+        },
+        {
+          "id": 290,
+          "display_name": "Навчальний читач 13",
+          "title": "Twenty years after",
+          "due_on": "2026-11-28",
+          "overdue_days": 6
+        },
+        {
+          "id": 280,
+          "display_name": "Навчальний читач 29",
+          "title": "Crime and Punishment",
+          "due_on": "2026-11-29",
+          "overdue_days": 5
+        },
+        {
+          "id": 10,
+          "display_name": "Навчальний читач 35",
+          "title": "Crime and Punishment",
+          "due_on": "2026-11-30",
+          "overdue_days": 4
+        },
+        {
+          "id": 198,
+          "display_name": "Навчальний читач 11",
+          "title": "Dracula",
+          "due_on": "2026-11-30",
+          "overdue_days": 4
+        },
+        {
+          "id": 207,
+          "display_name": "Навчальний читач 16",
+          "title": "Metamorphosis",
+          "due_on": "2026-11-30",
+          "overdue_days": 4
+        },
+        {
+          "id": 96,
+          "display_name": "Навчальний читач 24",
+          "title": "The Blue Castle: a novel",
+          "due_on": "2026-12-01",
+          "overdue_days": 3
+        },
+        {
+          "id": 7,
+          "display_name": "Навчальний читач 30",
+          "title": "Cranford",
+          "due_on": "2026-12-02",
+          "overdue_days": 2
+        },
+        {
+          "id": 117,
+          "display_name": "Навчальний читач 35",
+          "title": "The Enchanted April",
+          "due_on": "2026-12-02",
+          "overdue_days": 2
+        },
+        {
+          "id": 27,
+          "display_name": "Навчальний читач 09",
+          "title": "The Enchanted April",
+          "due_on": "2026-12-03",
+          "overdue_days": 1
+        },
+        {
+          "id": 206,
+          "display_name": "Навчальний читач 26",
+          "title": "The Yellow Wallpaper",
+          "due_on": "2026-12-03",
+          "overdue_days": 1
+        }
+      ]
+    },
+    "cohorts": {
+      "title": "Які навчальні групи найактивніші?",
+      "role": "Керівник бібліотеки",
+      "task": "Порівняти активність умовних груп",
+      "decision": "Визначити групи для додаткової комунікації",
+      "columns": [
+        "cohort",
+        "loans",
+        "active_readers"
+      ],
+      "rows": [
+        {
+          "cohort": "Група 1",
+          "loans": 91,
+          "active_readers": 10
+        },
+        {
+          "cohort": "Група 4",
+          "loans": 82,
+          "active_readers": 10
+        },
+        {
+          "cohort": "Група 2",
+          "loans": 75,
+          "active_readers": 10
+        },
+        {
+          "cohort": "Група 3",
+          "loans": 72,
+          "active_readers": 10
+        }
+      ]
+    },
+    "monthly": {
+      "title": "Як змінювалася кількість видач за місяцями?",
+      "role": "Керівник бібліотеки",
+      "task": "Оцінити навантаження на обслуговування",
+      "decision": "Спланувати навчальний сценарій роботи персоналу",
+      "columns": [
+        "month",
+        "loans"
+      ],
+      "rows": [
+        {
+          "month": "2026-08",
+          "loans": 73
+        },
+        {
+          "month": "2026-09",
+          "loans": 86
+        },
+        {
+          "month": "2026-10",
+          "loans": 82
+        },
+        {
+          "month": "2026-11",
+          "loans": 75
+        },
+        {
+          "month": "2026-12",
+          "loans": 4
+        }
+      ]
+    },
+    "long_returns": {
+      "title": "Які книги повертали найдовше?",
+      "role": "Бібліотекар",
+      "task": "Оцінити середній строк завершених видач",
+      "decision": "Переглянути строк користування для обраних назв",
+      "columns": [
+        "id",
+        "title",
+        "avg_days",
+        "returned_loans"
+      ],
+      "rows": [
+        {
+          "id": 37106,
+          "title": "Little Women; Or, Meg, Jo, Beth, and Amy",
+          "avg_days": 28.33,
+          "returned_loans": 6
+        },
+        {
+          "id": 64317,
+          "title": "The Great Gatsby",
+          "avg_days": 26.5,
+          "returned_loans": 4
+        },
+        {
+          "id": 11,
+          "title": "Alice's Adventures in Wonderland",
+          "avg_days": 22.88,
+          "returned_loans": 8
+        },
+        {
+          "id": 1259,
+          "title": "Twenty years after",
+          "avg_days": 22.8,
+          "returned_loans": 5
+        },
+        {
+          "id": 16389,
+          "title": "The Enchanted April",
+          "avg_days": 22.0,
+          "returned_loans": 5
+        },
+        {
+          "id": 5200,
+          "title": "Metamorphosis",
+          "avg_days": 21.67,
+          "returned_loans": 3
+        },
+        {
+          "id": 394,
+          "title": "Cranford",
+          "avg_days": 21.5,
+          "returned_loans": 2
+        },
+        {
+          "id": 1260,
+          "title": "Jane Eyre: An Autobiography",
+          "avg_days": 21.43,
+          "returned_loans": 7
+        },
+        {
+          "id": 2554,
+          "title": "Crime and Punishment",
+          "avg_days": 21.29,
+          "returned_loans": 7
+        },
+        {
+          "id": 2641,
+          "title": "A Room with a View",
+          "avg_days": 20.0,
+          "returned_loans": 4
+        },
+        {
+          "id": 1513,
+          "title": "Romeo and Juliet",
+          "avg_days": 19.0,
+          "returned_loans": 3
+        },
+        {
+          "id": 65238,
+          "title": "The Secret of Chimneys",
+          "avg_days": 18.75,
+          "returned_loans": 8
+        },
+        {
+          "id": 37683,
+          "title": "Chambers's Twentieth Century Dictionary (part 1 of 4: A-D)",
+          "avg_days": 18.45,
+          "returned_loans": 11
+        },
+        {
+          "id": 84,
+          "title": "Frankenstein; or, The modern Prometheus",
+          "avg_days": 18.0,
+          "returned_loans": 6
+        },
+        {
+          "id": 2160,
+          "title": "The Expedition of Humphry Clinker",
+          "avg_days": 18.0,
+          "returned_loans": 8
+        },
+        {
+          "id": 2701,
+          "title": "Moby Dick; Or, The Whale",
+          "avg_days": 18.0,
+          "returned_loans": 8
+        },
+        {
+          "id": 67979,
+          "title": "The Blue Castle: a novel",
+          "avg_days": 18.0,
+          "returned_loans": 7
+        },
+        {
+          "id": 49297,
+          "title": "The Works of William Shakespeare [Cambridge Edition] [Vol. 5 of 9]",
+          "avg_days": 17.4,
+          "returned_loans": 5
+        },
+        {
+          "id": 345,
+          "title": "Dracula",
+          "avg_days": 16.88,
+          "returned_loans": 8
+        },
+        {
+          "id": 174,
+          "title": "The Picture of Dorian Gray",
+          "avg_days": 16.82,
+          "returned_loans": 11
+        },
+        {
+          "id": 1184,
+          "title": "The Count of Monte Cristo",
+          "avg_days": 16.75,
+          "returned_loans": 12
+        },
+        {
+          "id": 1232,
+          "title": "The Prince",
+          "avg_days": 16.56,
+          "returned_loans": 9
+        },
+        {
+          "id": 2680,
+          "title": "Meditations",
+          "avg_days": 15.5,
+          "returned_loans": 6
+        },
+        {
+          "id": 98,
+          "title": "A Tale of Two Cities",
+          "avg_days": 15.36,
+          "returned_loans": 11
+        },
+        {
+          "id": 1952,
+          "title": "The Yellow Wallpaper",
+          "avg_days": 15.14,
+          "returned_loans": 7
+        },
+        {
+          "id": 100,
+          "title": "The Complete Works of William Shakespeare",
+          "avg_days": 15.0,
+          "returned_loans": 8
+        },
+        {
+          "id": 2600,
+          "title": "War and Peace",
+          "avg_days": 14.43,
+          "returned_loans": 7
+        },
+        {
+          "id": 1342,
+          "title": "Pride and Prejudice",
+          "avg_days": 14.0,
+          "returned_loans": 7
+        },
+        {
+          "id": 43,
+          "title": "The strange case of Dr. Jekyll and Mr. Hyde",
+          "avg_days": 13.0,
+          "returned_loans": 4
+        },
+        {
+          "id": 1661,
+          "title": "The Adventures of Sherlock Holmes",
+          "avg_days": 10.8,
+          "returned_loans": 5
+        },
+        {
+          "id": 1727,
+          "title": "The Odyssey: Rendered into English prose for the use of those who cannot read the original",
+          "avg_days": 9.5,
+          "returned_loans": 4
+        },
+        {
+          "id": 145,
+          "title": "Middlemarch",
+          "avg_days": 5.0,
+          "returned_loans": 3
+        }
+      ]
+    },
+    "unused": {
+      "title": "Які книги не мають жодної видачі?",
+      "role": "Керівник бібліотеки",
+      "task": "Виявити невикористані назви",
+      "decision": "Обрати книги для популяризації у моделі",
+      "columns": [
+        "id",
+        "title",
+        "download_count"
+      ],
+      "rows": []
+    },
+    "subjects": {
+      "title": "Які тематики охоплюють кілька книг і мають попит?",
+      "role": "Бібліотекар",
+      "task": "Зіставити тематики з активністю видач",
+      "decision": "Скласти тематичну добірку",
+      "columns": [
+        "id",
+        "name",
+        "books",
+        "loans"
+      ],
+      "rows": [
+        {
+          "id": 18,
+          "name": "Psychological fiction",
+          "books": 6,
+          "loans": 51
+        },
+        {
+          "id": 7,
+          "name": "Young women -- Fiction",
+          "books": 5,
+          "loans": 44
+        },
+        {
+          "id": 3,
+          "name": "England -- Fiction",
+          "books": 5,
+          "loans": 41
+        },
+        {
+          "id": 2,
+          "name": "Domestic fiction",
+          "books": 4,
+          "loans": 38
+        },
+        {
+          "id": 4,
+          "name": "Love stories",
+          "books": 4,
+          "loans": 38
+        },
+        {
+          "id": 77,
+          "name": "Historical fiction",
+          "books": 3,
+          "loans": 37
+        },
+        {
+          "id": 5,
+          "name": "Sisters -- Fiction",
+          "books": 3,
+          "loans": 29
+        },
+        {
+          "id": 49,
+          "name": "Bildungsromans",
+          "books": 3,
+          "loans": 29
+        },
+        {
+          "id": 11,
+          "name": "Horror tales",
+          "books": 3,
+          "loans": 28
+        },
+        {
+          "id": 15,
+          "name": "Adventure stories",
+          "books": 2,
+          "loans": 27
+        },
+        {
+          "id": 62,
+          "name": "Detective and mystery stories",
+          "books": 2,
+          "loans": 23
+        },
+        {
+          "id": 103,
+          "name": "War stories",
+          "books": 2,
+          "loans": 22
+        },
+        {
+          "id": 10,
+          "name": "Gothic fiction",
+          "books": 2,
+          "loans": 21
+        },
+        {
+          "id": 40,
+          "name": "Epistolary fiction",
+          "books": 2,
+          "loans": 21
+        },
+        {
+          "id": 69,
+          "name": "Mentally ill women -- Fiction",
+          "books": 2,
+          "loans": 21
+        },
+        {
+          "id": 51,
+          "name": "Didactic fiction",
+          "books": 2,
+          "loans": 19
+        },
+        {
+          "id": 13,
+          "name": "Science fiction",
+          "books": 2,
+          "loans": 18
+        },
+        {
+          "id": 52,
+          "name": "Married people -- Fiction",
+          "books": 2,
+          "loans": 18
+        },
+        {
+          "id": 123,
+          "name": "Female friendship -- Fiction",
+          "books": 2,
+          "loans": 18
+        },
+        {
+          "id": 81,
+          "name": "British -- Italy -- Fiction",
+          "books": 2,
+          "loans": 15
+        }
+      ]
+    },
+    "above_average": {
+      "title": "Хто користується фондом активніше за середнє?",
+      "role": "Бібліотекар",
+      "task": "Виявити активних навчальних читачів",
+      "decision": "Обрати учасників навчальної програми рекомендацій",
+      "columns": [
+        "id",
+        "display_name",
+        "loans"
+      ],
+      "rows": [
+        {
+          "id": 16,
+          "display_name": "Навчальний читач 16",
+          "loans": 15
+        },
+        {
+          "id": 35,
+          "display_name": "Навчальний читач 35",
+          "loans": 15
+        },
+        {
+          "id": 37,
+          "display_name": "Навчальний читач 37",
+          "loans": 15
+        },
+        {
+          "id": 25,
+          "display_name": "Навчальний читач 25",
+          "loans": 14
+        },
+        {
+          "id": 4,
+          "display_name": "Навчальний читач 04",
+          "loans": 13
+        },
+        {
+          "id": 11,
+          "display_name": "Навчальний читач 11",
+          "loans": 13
+        },
+        {
+          "id": 26,
+          "display_name": "Навчальний читач 26",
+          "loans": 12
+        },
+        {
+          "id": 5,
+          "display_name": "Навчальний читач 05",
+          "loans": 11
+        },
+        {
+          "id": 27,
+          "display_name": "Навчальний читач 27",
+          "loans": 11
+        },
+        {
+          "id": 34,
+          "display_name": "Навчальний читач 34",
+          "loans": 11
+        },
+        {
+          "id": 9,
+          "display_name": "Навчальний читач 09",
+          "loans": 10
+        },
+        {
+          "id": 23,
+          "display_name": "Навчальний читач 23",
+          "loans": 10
+        },
+        {
+          "id": 30,
+          "display_name": "Навчальний читач 30",
+          "loans": 10
+        },
+        {
+          "id": 38,
+          "display_name": "Навчальний читач 38",
+          "loans": 10
+        },
+        {
+          "id": 20,
+          "display_name": "Навчальний читач 20",
+          "loans": 9
+        },
+        {
+          "id": 32,
+          "display_name": "Навчальний читач 32",
+          "loans": 9
+        },
+        {
+          "id": 33,
+          "display_name": "Навчальний читач 33",
+          "loans": 9
+        }
+      ]
+    },
+    "late_rate": {
+      "title": "У яких груп найбільша частка пізніх повернень?",
+      "role": "Керівник бібліотеки",
+      "task": "Порівняти дисципліну завершених видач",
+      "decision": "Визначити групи для пояснення правил користування",
+      "columns": [
+        "cohort",
+        "returned_loans",
+        "late_returns",
+        "late_percent"
+      ],
+      "rows": [
+        {
+          "cohort": "Група 4",
+          "returned_loans": 52,
+          "late_returns": 25,
+          "late_percent": 48.08
+        },
+        {
+          "cohort": "Група 1",
+          "returned_loans": 58,
+          "late_returns": 24,
+          "late_percent": 41.38
+        },
+        {
+          "cohort": "Група 2",
+          "returned_loans": 49,
+          "late_returns": 19,
+          "late_percent": 38.78
+        },
+        {
+          "cohort": "Група 3",
+          "returned_loans": 50,
+          "late_returns": 19,
+          "late_percent": 38.0
+        }
+      ]
+    }
+  },
+  "quality": {
+    "duplicates": [],
+    "invalid_dates": [],
+    "orphans": []
+  }
+}

@@ -1,0 +1,1667 @@
+openapi: 3.1.0
+info:
+  title: BookFlow Analytics API
+  description: Read-only classroom prototype. Readers and loans are synthetic (seed
+    10).
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      summary: Check application and database readiness
+      operationId: health_health_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Health Health Get
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/overview:
+    get:
+      summary: Read KPI counts and overdue loans
+      operationId: overview_api_overview_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Overview'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports:
+    get:
+      summary: List ten analytic questions
+      operationId: catalog_api_reports_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  $ref: '#/components/schemas/CatalogItem'
+                type: array
+                title: Response Catalog Api Reports Get
+  /api/quality:
+    get:
+      summary: Find duplicate URLs, invalid date order and orphan references
+      operationId: quality_api_quality_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quality'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/reports/popular:
+    get:
+      tags:
+      - analytics
+      summary: Які книги видавали найчастіше?
+      description: 'RGR3 SQL query: popular. Read-only; no arbitrary SQL parameter.'
+      operationId: read_popular_api_reports_popular_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PopularResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/authors:
+    get:
+      tags:
+      - analytics
+      summary: Які автори мають щонайменше п’ять видач?
+      description: 'RGR3 SQL query: authors. Read-only; no arbitrary SQL parameter.'
+      operationId: read_authors_api_reports_authors_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthorsResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/overdue:
+    get:
+      tags:
+      - analytics
+      summary: Які неповернені видачі прострочені?
+      description: 'RGR3 SQL query: overdue. Read-only; no arbitrary SQL parameter.'
+      operationId: read_overdue_api_reports_overdue_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OverdueResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/cohorts:
+    get:
+      tags:
+      - analytics
+      summary: Які навчальні групи найактивніші?
+      description: 'RGR3 SQL query: cohorts. Read-only; no arbitrary SQL parameter.'
+      operationId: read_cohorts_api_reports_cohorts_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CohortsResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/monthly:
+    get:
+      tags:
+      - analytics
+      summary: Як змінювалася кількість видач за місяцями?
+      description: 'RGR3 SQL query: monthly. Read-only; no arbitrary SQL parameter.'
+      operationId: read_monthly_api_reports_monthly_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonthlyResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/long_returns:
+    get:
+      tags:
+      - analytics
+      summary: Які книги повертали найдовше?
+      description: 'RGR3 SQL query: long_returns. Read-only; no arbitrary SQL parameter.'
+      operationId: read_long_returns_api_reports_long_returns_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LongReturnsResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/unused:
+    get:
+      tags:
+      - analytics
+      summary: Які книги не мають жодної видачі?
+      description: 'RGR3 SQL query: unused. Read-only; no arbitrary SQL parameter.'
+      operationId: read_unused_api_reports_unused_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnusedResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/subjects:
+    get:
+      tags:
+      - analytics
+      summary: Які тематики охоплюють кілька книг і мають попит?
+      description: 'RGR3 SQL query: subjects. Read-only; no arbitrary SQL parameter.'
+      operationId: read_subjects_api_reports_subjects_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubjectsResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/above_average:
+    get:
+      tags:
+      - analytics
+      summary: Хто користується фондом активніше за середнє?
+      description: 'RGR3 SQL query: above_average. Read-only; no arbitrary SQL parameter.'
+      operationId: read_above_average_api_reports_above_average_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AboveAverageResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /api/reports/late_rate:
+    get:
+      tags:
+      - analytics
+      summary: У яких груп найбільша частка пізніх повернень?
+      description: 'RGR3 SQL query: late_rate. Read-only; no arbitrary SQL parameter.'
+      operationId: read_late_rate_api_reports_late_rate_get
+      parameters:
+      - name: as_of
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+          description: Control date for overdue loans, ISO YYYY-MM-DD
+          default: '2026-12-04'
+          title: As Of
+        description: Control date for overdue loans, ISO YYYY-MM-DD
+      - name: q
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 100
+          description: Case-insensitive substring filter across row values
+          default: ''
+          title: Q
+        description: Case-insensitive substring filter across row values
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 1000
+          minimum: 1
+          description: Maximum returned rows, after filtering
+          default: 1000
+          title: Limit
+        description: Maximum returned rows, after filtering
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          description: Number of filtered rows to skip
+          default: 0
+          title: Offset
+        description: Number of filtered rows to skip
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LateRateResponse'
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service Unavailable
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    AboveAverageResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/AboveAverageRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: AboveAverageResponse
+    AboveAverageRow:
+      properties:
+        id:
+          type: integer
+          title: Id
+        display_name:
+          type: string
+          title: Display Name
+        loans:
+          type: integer
+          title: Loans
+      type: object
+      required:
+      - id
+      - display_name
+      - loans
+      title: AboveAverageRow
+    AuthorsResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/AuthorsRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: AuthorsResponse
+    AuthorsRow:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        loans:
+          type: integer
+          title: Loans
+        books:
+          type: integer
+          title: Books
+      type: object
+      required:
+      - id
+      - name
+      - loans
+      - books
+      title: AuthorsRow
+    CatalogItem:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      title: CatalogItem
+    CohortsResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/CohortsRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: CohortsResponse
+    CohortsRow:
+      properties:
+        cohort:
+          type: string
+          title: Cohort
+        loans:
+          type: integer
+          title: Loans
+        active_readers:
+          type: integer
+          title: Active Readers
+      type: object
+      required:
+      - cohort
+      - loans
+      - active_readers
+      title: CohortsRow
+    Error:
+      properties:
+        detail:
+          type: string
+          title: Detail
+      type: object
+      required:
+      - detail
+      title: Error
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LateRateResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/LateRateRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: LateRateResponse
+    LateRateRow:
+      properties:
+        cohort:
+          type: string
+          title: Cohort
+        returned_loans:
+          type: integer
+          title: Returned Loans
+        late_returns:
+          type: integer
+          title: Late Returns
+        late_percent:
+          type: number
+          title: Late Percent
+      type: object
+      required:
+      - cohort
+      - returned_loans
+      - late_returns
+      - late_percent
+      title: LateRateRow
+    LongReturnsResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/LongReturnsRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: LongReturnsResponse
+    LongReturnsRow:
+      properties:
+        id:
+          type: integer
+          title: Id
+        title:
+          type: string
+          title: Title
+        avg_days:
+          type: number
+          title: Avg Days
+        returned_loans:
+          type: integer
+          title: Returned Loans
+      type: object
+      required:
+      - id
+      - title
+      - avg_days
+      - returned_loans
+      title: LongReturnsRow
+    MonthlyResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/MonthlyRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: MonthlyResponse
+    MonthlyRow:
+      properties:
+        month:
+          type: string
+          title: Month
+        loans:
+          type: integer
+          title: Loans
+      type: object
+      required:
+      - month
+      - loans
+      title: MonthlyRow
+    OverdueResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/OverdueRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: OverdueResponse
+    OverdueRow:
+      properties:
+        id:
+          type: integer
+          title: Id
+        display_name:
+          type: string
+          title: Display Name
+        title:
+          type: string
+          title: Title
+        due_on:
+          type: string
+          title: Due On
+        overdue_days:
+          type: integer
+          title: Overdue Days
+      type: object
+      required:
+      - id
+      - display_name
+      - title
+      - due_on
+      - overdue_days
+      title: OverdueRow
+    Overview:
+      properties:
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        books:
+          type: integer
+          title: Books
+        readers:
+          type: integer
+          title: Readers
+        loans:
+          type: integer
+          title: Loans
+        overdue:
+          type: integer
+          title: Overdue
+      type: object
+      required:
+      - as_of
+      - synthetic
+      - books
+      - readers
+      - loans
+      - overdue
+      title: Overview
+    PopularResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/PopularRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: PopularResponse
+    PopularRow:
+      properties:
+        id:
+          type: integer
+          title: Id
+        title:
+          type: string
+          title: Title
+        loans:
+          type: integer
+          title: Loans
+      type: object
+      required:
+      - id
+      - title
+      - loans
+      title: PopularRow
+    Quality:
+      properties:
+        synthetic:
+          type: boolean
+          title: Synthetic
+        checks:
+          additionalProperties:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+          type: object
+          title: Checks
+        violations:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Violations
+      type: object
+      required:
+      - synthetic
+      - checks
+      - violations
+      title: Quality
+    SubjectsResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/SubjectsRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: SubjectsResponse
+    SubjectsRow:
+      properties:
+        id:
+          type: integer
+          title: Id
+        name:
+          type: string
+          title: Name
+        books:
+          type: integer
+          title: Books
+        loans:
+          type: integer
+          title: Loans
+      type: object
+      required:
+      - id
+      - name
+      - books
+      - loans
+      title: SubjectsRow
+    UnusedResponse:
+      properties:
+        key:
+          type: string
+          title: Key
+        title:
+          type: string
+          title: Title
+        role:
+          type: string
+          title: Role
+        task:
+          type: string
+          title: Task
+        decision:
+          type: string
+          title: Decision
+        as_of:
+          type: string
+          format: date
+          title: As Of
+        synthetic:
+          type: boolean
+          title: Synthetic
+        columns:
+          items:
+            type: string
+          type: array
+          title: Columns
+        total:
+          type: integer
+          title: Total
+        offset:
+          type: integer
+          title: Offset
+        limit:
+          type: integer
+          title: Limit
+        rows:
+          items:
+            $ref: '#/components/schemas/UnusedRow'
+          type: array
+          title: Rows
+      type: object
+      required:
+      - key
+      - title
+      - role
+      - task
+      - decision
+      - as_of
+      - synthetic
+      - columns
+      - total
+      - offset
+      - limit
+      - rows
+      title: UnusedResponse
+    UnusedRow:
+      properties:
+        id:
+          type: integer
+          title: Id
+        title:
+          type: string
+          title: Title
+        download_count:
+          type: integer
+          title: Download Count
+      type: object
+      required:
+      - id
+      - title
+      - download_count
+      title: UnusedRow
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

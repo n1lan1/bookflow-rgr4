@@ -1,0 +1,16 @@
+digraph containers {
+ graph [rankdir=TB,bgcolor=white,pad="0.2",nodesep="0.5",ranksep="0.55",fontname="DejaVu Sans",label="C4 — Containers: BookFlow",labelloc=t,fontsize=20];
+ node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.15",color="#234e70",fillcolor="#edf4f8"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#597383"];
+ browser [label="Браузер [Client]\nHTML / CSS / JavaScript\nfetch, фільтр, CSV"];
+ subgraph cluster_system {
+  label="BookFlow — локальний прототип";color="#9dafba";style=dashed;
+  web [label="Dashboard [Container]\nNginx 1.28 + статичний HTML\n127.0.0.1:8080 → port 80"];
+  api [label="Analytics API [Container]\nFastAPI + Uvicorn, port 8000\n10 SQL-звітів, KPI та quality",fillcolor="#234e70",fontcolor=white];
+  db [shape=cylinder,label="BookFlow DB [Data store]\nSQLite, файл лише для читання\nТой самий SHA-256, що в РГР3"];
+  web -> api [label="Проксі /api/*, /health,\n/openapi.json та /docs"];
+  api -> db [label="SQLite SELECT\nSQL із РГР3; mode=ro"];
+ }
+ browser -> web [label="HTTP: HTML та GET /api/*\nОдин origin"];
+ browser -> api [style=invis];
+}

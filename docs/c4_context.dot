@@ -1,0 +1,12 @@
+digraph context {
+ graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.55", ranksep="0.65", fontname="DejaVu Sans", label="C4 — Context: BookFlow", labelloc=t, fontsize=20];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.15", color="#234e70", fillcolor="#edf4f8"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#597383"];
+ users [label="Користувачі [Person]\nЧитач, бібліотекар, керівник\nПереглядають навчальну аналітику"];
+ system [label="BookFlow [Software System]\n10 аналітичних звітів та контроль якості\nКаталог книг + модельні видачі",fillcolor="#234e70",fontcolor=white];
+ admin [label="Адміністратор / розробник [Person]\nЗапускає прототип, перевіряє API\nКерує версією навчальної бази"];
+ users -> system [label="Перегляд показників,\nфільтрація та експорт CSV"];
+ admin -> system [label="Локальне розгортання,\nдіагностика та тести"];
+ note [shape=note,color="#b7a26b",fillcolor="#fff6df",label="Ролі — логічні актори.\nАвтентифікація й RBAC у прототипі відсутні.\nЧитачі та видачі синтетичні (seed 10)."];
+ system -> note [style=dashed,arrowhead=none];
+}
